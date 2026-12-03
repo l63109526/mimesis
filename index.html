@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimesis: A General-Purpose Harness for 4D Audio Simulation at Scale</title>
+<meta name="description" content="From a silent 4D scene to the sound of that world, at any point in space and time.">
+<meta name="theme-color" content="#0d0e10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mimesis: A General-Purpose Harness for 4D Audio Simulation at Scale">
+<meta property="og:description" content="From a silent 4D scene to the sound of that world, at any point in space and time.">
+<meta property="og:image" content="https://l63109526.github.io/mimesis/media/posters/courtyard-b.jpg">
+<meta property="og:url" content="https://l63109526.github.io/mimesis/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mimesis: A General-Purpose Harness for 4D Audio Simulation at Scale">
+<meta name="twitter:description" content="From a silent 4D scene to the sound of that world, at any point in space and time.">
+<meta name="twitter:image" content="https://l63109526.github.io/mimesis/media/posters/courtyard-b.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0e10'/%3E%3Ccircle cx='10.5' cy='16' r='3' fill='%23f07a52'/%3E%3Cpath d='M15 10.6a7 7 0 0 1 0 10.8M18.2 6.8a12 12 0 0 1 0 18.4' fill='none' stroke='%23edebe6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-head">
+    <h1 id="title" class="title"><span class="title-name">Mimesis<span class="colon">:</span></span> <span class="title-sub">A General-Purpose Harness for 4D Audio Simulation at&nbsp;Scale</span></h1>
+    <p class="tagline">From a silent 4D scene to the sound of that world, at any point in space and time.</p>
+    <div class="actions">
+      <a class="pill pill-go" href="#listen">Listen<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.8 8.6 8 12.8l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <span class="pill pill-off" role="link" aria-disabled="true">Paper (coming soon)</span>
+      <span class="pill pill-off" role="link" aria-disabled="true">Code (coming soon)</span>
+      <p class="phones"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4.2 15.5V12a7.8 7.8 0 0 1 15.6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="13.6" width="4.6" height="7.4" rx="1.7" fill="currentColor"/><rect x="16.4" y="13.6" width="4.6" height="7.4" rx="1.7" fill="currentColor"/></svg><span><span class="nb">Headphones recommended.</span> <span class="nb">All audio on this page is binaural.</span></span></p>
+    </div>
+  </div>
+
+  <article class="scene scene-hero" id="courtyard" data-scene aria-labelledby="sc-courtyard">
+    <div class="frame">
+      <video controls preload="metadata" playsinline poster="media/posters/courtyard-b.jpg" src="media/courtyard-b.mp4" data-clip="courtyard-b" aria-label="Restaurant courtyard, Position 1. A 30-second binaural clip."></video>
+    </div>
+    <p class="frame-note">A 30-second excerpt from a fixed listening position. The picture is a plain rendering of the input scene from the same point, shown for reference.</p>
+    <div class="hero-cap">
+      <div class="scene-id">
+        <h2 id="sc-courtyard" class="scene-name">Restaurant courtyard</h2>
+        <span class="tag tag-unl">Unlabelled input</span>
+      </div>
+      <div class="positions" role="group" aria-label="Listening position in the restaurant courtyard">
+        <button type="button" class="pos" aria-pressed="true" data-clip="courtyard-b" data-label="Position 1">Position 1</button>
+        <button type="button" class="pos" aria-pressed="false" data-clip="courtyard-a" data-label="Position 2">Position 2</button>
+        <button type="button" class="pos" aria-pressed="false" data-clip="courtyard-d" data-label="Position 3">Position 3</button>
+      </div>
+      <p class="blurb">71 objects, no names or materials. Mimesis identified the place as an open-air courtyard, named the objects from rendered views, inferred what the walls are made of, and voiced 28 sources, among them a dozen diners in English and Mandarin, a wall fountain, an espresso machine, the kitchen&rsquo;s extractor and cooking, a serving robot moving between the tables, and a scooter in the street outside.</p>
+      <div class="nearby-stack" aria-live="polite">
+        <p class="nearby is-on" data-clip="courtyard-b"><b>Nearby:</b> a dozen diners talking (English and Mandarin), the wall fountain, the espresso machine, the serving robot</p>
+        <p class="nearby" data-clip="courtyard-a" aria-hidden="true"><b>Nearby:</b> a dozen diners, the wall fountain, the espresso machine, the kitchen&rsquo;s extractor and cooking, the serving robot</p>
+        <p class="nearby" data-clip="courtyard-d" aria-hidden="true"><b>Nearby:</b> a dozen diners, the wall fountain, the serving robot, a scooter passing in the street outside</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<div class="light">
+
+<section class="sec sec-abstract wrap" aria-labelledby="h-abstract">
+  <h2 id="h-abstract" class="title2">Abstract</h2>
+  <div class="abstract">
+    <p>4D content (3D scenes that move and deform over time) can now be captured, reconstructed and generated at scale, yet it arrives silent. Giving such a scene sound still means choosing, placing and mixing every source by hand. We present Mimesis, a general-purpose harness that turns a silent 4D scene into spatial audio along any listener path.</p>
+    <p>Mimesis separates what has to be understood from what has to be computed. Foundation models answer the semantic questions (what each object is and what it is made of, what lies behind each wall, which events make sound, and which sound model fits each source), each as one structured answer that code validates and sends back when a check fails. Everything physical is computed: the timing of motion events from the motion itself; sound from procedural models organised by how sound is produced, and speech by text-to-speech from a given script; and propagation through the scene&rsquo;s own geometry with occlusion, reflection, diffraction, transmission and reverberation, rendered to binaural audio and higher-order Ambisonics.</p>
+    <p>Given only geometry, motion and a dialogue script for speech, with no names, materials or events, Mimesis recognises the objects of a restaurant courtyard from rendered views and voices 28 sources, from a dozen talking diners to a fountain, an espresso machine and a moving robot. Every model call is logged, and every run can be replayed from its stored answers.</p>
+  </div>
+
+  <ul class="numbers" aria-label="Key numbers">
+    <li><span class="num">0</span><span class="num-text">labels in the courtyard input: no object names, materials, events or audio; only geometry, motion and a dialogue script for speech.</span></li>
+    <li><span class="num">70<span class="of"> / </span>71</span><span class="num-text">objects in the courtyard given the right category from rendered views alone (synonyms counted).</span></li>
+    <li><span class="num">28</span><span class="num-text">sound sources voiced in that one scene, from a dozen talking diners to a fountain and a moving robot.</span></li>
+    <li><span class="num">10<span class="unit"> ms</span></span><span class="num-text">every contact-driven sound must start within 10&nbsp;ms of its event, or it is sent back, and left silent if it still misses.</span></li>
+  </ul>
+</section>
+
+<section class="sec wrap" id="method" aria-labelledby="h-method">
+  <h2 id="h-method" class="title2">Method</h2>
+  <ol class="ideas">
+    <li>
+      <span class="idea-n">1</span>
+      <h3>Understand with models, compute with physics</h3>
+      <p>Models decide what things are and what should sound. Event timing, synthesis and acoustics are computed in code, from the scene&rsquo;s own geometry and motion.</p>
+    </li>
+    <li>
+      <span class="idea-n">2</span>
+      <h3>Checked, not trusted</h3>
+      <p>Each model call is one request and one structured answer. Code checks every answer and sends failures back with the specific problem; after generation, 14 automatic scene checks look for sounds that are misplaced, mistimed or at the wrong level.</p>
+    </li>
+    <li>
+      <span class="idea-n">3</span>
+      <h3>One harness for every scene</h3>
+      <p>Rooms, streets, parks; rigid and deforming bodies; labelled or unlabelled input, all through the same pipeline. The model for each step is a setting, and every run can be replayed from its stored answers without a new model call.</p>
+    </li>
+  </ol>
+
+  <figure class="fig" id="pipeline">
+    <div class="key" aria-hidden="true"><span><span class="t t-model">model</span> a foundation model answers</span><span><span class="t t-code">code</span> computed in code</span></div>
+    <div class="pipe">
+      <div class="stage st-1">
+        <div class="st-head"><span class="st-n">1</span><h3>Input</h3></div>
+        <ul class="st-list">
+          <li>Per-object meshes</li>
+          <li>Motion: rigid paths, or per-vertex animation</li>
+          <li>Listener path or point</li>
+          <li class="st-opt">Optional: video, photos, dialogue script</li>
+        </ul>
+      </div>
+      <div class="stage st-2">
+        <div class="st-head"><span class="st-n">2</span><h3>Perceive</h3></div>
+        <ul class="st-steps">
+          <li><span class="t t-code">code</span><b>Views</b><small>overview, objects, rooms</small></li>
+          <li><span class="t t-model">model</span><b>Read the scene</b><small>identity, category, materials</small></li>
+          <li><span class="t t-model">model</span><b>Constructions</b><small>what lies behind each surface</small></li>
+          <li><span class="t t-code">code</span><b>Motion events</b><small>impacts, contacts, starts, stops</small></li>
+          <li><span class="t t-model">model</span><b>Read the video</b><small>actions and times, when given</small></li>
+        </ul>
+        <span class="ret" aria-hidden="true"></span>
+      </div>
+      <div class="stage st-3">
+        <div class="st-head"><span class="st-n">3</span><h3>Decide</h3></div>
+        <ul class="st-steps">
+          <li><span class="t t-model">model</span><b>Spot</b><small>which sounds, where, how loud, when</small></li>
+          <li><span class="t t-model">model</span><b>Match</b><small>a sound model and its parameters</small></li>
+          <li><span class="t t-model">model</span><b>Place</b><small>look it up in the sound library</small></li>
+        </ul>
+        <span class="ret" aria-hidden="true"></span>
+      </div>
+      <div class="stage st-4">
+        <div class="st-head"><span class="st-n">4</span><h3>Synthesise</h3><span class="t t-code">code</span></div>
+        <ul class="st-list">
+          <li>Procedural sound models</li>
+          <li>Dialogue by text-to-speech</li>
+          <li>One clock, aligned to video frames</li>
+          <li>Contact onsets within 10&nbsp;ms</li>
+        </ul>
+      </div>
+      <div class="stage st-5">
+        <div class="st-head"><span class="st-n">5</span><h3>Propagate</h3><span class="t t-code">code</span></div>
+        <ul class="st-list">
+          <li>Direct sound, occlusion</li>
+          <li>Image-source reflections</li>
+          <li>Edge diffraction</li>
+          <li>Transmission through walls</li>
+          <li>Air absorption, Doppler</li>
+          <li>Late reverberation per room</li>
+        </ul>
+      </div>
+      <div class="stage st-6">
+        <div class="st-head"><span class="st-n">6</span><h3>Render</h3><span class="t t-code">code</span></div>
+        <ul class="st-list">
+          <li>Binaural, measured HRTF</li>
+          <li>Ambisonics, up to 15th order</li>
+          <li>Dry stems, labels, impulse responses</li>
+        </ul>
+      </div>
+      <div class="loop" aria-hidden="true"><span>each model answer: check &rarr; send back with the reason</span></div>
+    </div>
+    <figcaption><b>Figure 1.</b> The Mimesis pipeline. Steps tagged <span class="t t-model">model</span> are answered by a foundation model as one structured answer; steps tagged <span class="t t-code">code</span> are computed.</figcaption>
+  </figure>
+
+  <div class="stage-notes">
+  <ol>
+    <li><h3><span class="st-n">1</span>Input</h3><p>Motion is given as rigid paths, or as per-vertex animation for people, animals and cloth.</p></li>
+    <li><h3><span class="st-n">2</span>Perceive</h3><p>Views cover the overview, each object (one view per group of identical objects), inside every room, and surfaces the other views miss. Materials come from a fixed 37-term vocabulary, with probabilities and visual evidence; the model also names the type of place and the kind of building. Motion events include turns and are timed between samples.</p></li>
+    <li><h3><span class="st-n">3</span>Decide</h3><p>Spot decides which sounds the scene needs; Match and Place turn each into a sound model with parameters, looked up in the sound library below.</p></li>
+  </ol>
+  <ol start="4">
+    <li><h3><span class="st-n">4</span>Synthesise</h3><p>Procedural models produce each source&rsquo;s dry signal; dialogue is voiced by text-to-speech from the script.</p></li>
+    <li><h3><span class="st-n">5</span>Propagate</h3><p>Computed for every source&ndash;listener pair, with emission-time positions for moving sources; the full list is under Acoustics.</p></li>
+    <li><h3><span class="st-n">6</span>Render</h3><p>Each propagation path is filtered by a measured head-related transfer function, its direction updated every 10.7&nbsp;ms; Ambisonics are written as AmbiX. The other outputs are listed below.</p></li>
+  </ol>
+  </div>
+</section>
+
+<section class="sec wrap" id="listen" aria-labelledby="h-listen">
+  <h2 id="h-listen" class="title2">Listen</h2>
+  <p class="lead">Each clip is 30 seconds at a fixed listening position. Switching position keeps the scene time where the two excerpts overlap, so you hear the same moment from another point. As above, the picture is a plain rendering of the input scene, shown so you can see where sounds come from.</p>
+  <dl class="legend">
+    <div><dt><span class="tag tag-unl">Unlabelled input</span></dt><dd>Geometry and motion only (plus the dialogue script where people talk). Mimesis named the objects and materials itself.</dd></div>
+    <div><dt><span class="tag tag-lab">Labelled input</span></dt><dd>The scene came with its objects&rsquo; names and materials, a short description of the place, some scripted events and per-surface acoustic data.</dd></div>
+  </dl>
+
+  <div class="scenes">
+    <article class="scene scene-row" data-scene aria-labelledby="sc-street">
+      <div class="frame">
+        <video controls preload="metadata" playsinline poster="media/posters/street-a.jpg" src="media/street-a.mp4" data-clip="street-a" aria-label="Street corner, Position 1. A 30-second binaural clip."></video>
+      </div>
+      <div class="scene-info">
+        <div class="scene-id">
+          <h3 id="sc-street" class="scene-name">Street corner</h3>
+          <span class="tag tag-lab">Labelled input</span>
+        </div>
+        <p class="blurb">Moving sources in an open street: a quadcopter, a delivery robot, an airliner overhead and a coupe driving through, over awnings flapping in the wind, the bistro heard through its open door, and distant city traffic.</p>
+        <div class="positions" role="group" aria-label="Listening position at the street corner">
+          <button type="button" class="pos" aria-pressed="true" data-clip="street-a" data-label="Position 1">Position 1</button>
+          <button type="button" class="pos" aria-pressed="false" data-clip="street-b" data-label="Position 2">Position 2</button>
+          <button type="button" class="pos" aria-pressed="false" data-clip="street-d" data-label="Position 3">Position 3</button>
+        </div>
+        <div class="nearby-stack" aria-live="polite">
+          <p class="nearby is-on" data-clip="street-a"><b>Nearby:</b> a quadcopter, a delivery robot, an airliner overhead, an awning flapping, the bistro through its open door, distant city traffic</p>
+          <p class="nearby" data-clip="street-b" aria-hidden="true"><b>Nearby:</b> a quadcopter, a delivery robot, an airliner overhead, an awning flapping, the bistro through its open door, distant city traffic</p>
+          <p class="nearby" data-clip="street-d" aria-hidden="true"><b>Nearby:</b> a quadcopter, a delivery robot, an airliner overhead, a coupe&rsquo;s engine and tyres as it drives past, distant city traffic</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="scene scene-row" data-scene aria-labelledby="sc-cafe">
+      <div class="frame">
+        <video controls preload="metadata" playsinline poster="media/posters/cafe-b.jpg" src="media/cafe-b.mp4" data-clip="cafe-b" aria-label="Caf&eacute; interior, Position 1. A 30-second binaural clip."></video>
+      </div>
+      <div class="scene-info">
+        <div class="scene-id">
+          <h3 id="sc-cafe" class="scene-name">Caf&eacute; interior</h3>
+          <span class="tag tag-lab">Labelled input</span>
+        </div>
+        <p class="blurb">A quiet room where direction matters: ceiling fans, a robot vacuum on its rounds, and a fly circling the room.</p>
+        <div class="positions" role="group" aria-label="Listening position in the caf&eacute;">
+          <button type="button" class="pos" aria-pressed="true" data-clip="cafe-b" data-label="Position 1">Position 1</button>
+          <button type="button" class="pos" aria-pressed="false" data-clip="cafe-c" data-label="Position 2">Position 2</button>
+        </div>
+        <div class="nearby-stack" aria-live="polite">
+          <p class="nearby is-on" data-clip="cafe-b"><b>Nearby:</b> two ceiling fans, a robot vacuum on its rounds, a fly circling the room</p>
+          <p class="nearby" data-clip="cafe-c" aria-hidden="true"><b>Nearby:</b> a ceiling fan, a robot vacuum on its rounds, a fly circling the room</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="scene scene-row" data-scene aria-labelledby="sc-park">
+      <div class="frame">
+        <video controls preload="metadata" playsinline poster="media/posters/park-a.jpg" src="media/park-a.mp4" data-clip="park-a" aria-label="Park by a pond, Position 1. A 30-second binaural clip."></video>
+      </div>
+      <div class="scene-info">
+        <div class="scene-id">
+          <h3 id="sc-park" class="scene-name">Park by a pond</h3>
+          <span class="tag tag-unl">Unlabelled input</span>
+        </div>
+        <p class="blurb">Built from simple geometry with no names: people walking and jogging, pigeons, a fountain and a kiosk by a pond. Mimesis voiced 34 sources, among them two conversations walking past (one in English, one in Mandarin), the fountain, the kiosk&rsquo;s espresso machine and drinks fridge, pigeons, sparrows, a blackbird, trees in the wind and a distant town.</p>
+        <div class="positions" role="group" aria-label="Listening position in the park">
+          <button type="button" class="pos" aria-pressed="true" data-clip="park-a" data-label="Position 1">Position 1</button>
+          <button type="button" class="pos" aria-pressed="false" data-clip="park-b" data-label="Position 2">Position 2</button>
+        </div>
+        <div class="nearby-stack" aria-live="polite">
+          <p class="nearby is-on" data-clip="park-a"><b>Nearby:</b> two conversations walking past (English and Mandarin), pigeons cooing, the fountain, the kiosk&rsquo;s espresso machine, a tree in the wind</p>
+          <p class="nearby" data-clip="park-b" aria-hidden="true"><b>Nearby:</b> two conversations walking past (English and Mandarin), the fountain, the kiosk&rsquo;s espresso machine and drinks fridge</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap" id="library" aria-labelledby="h-library">
+  <h2 id="h-library" class="title2">Sound by how it is made</h2>
+  <p class="prose">Mimesis looks sounds up by how they are produced, not by name. The library is a tree of 4 media, 16 excitation mechanisms and 23 resonator cells. Each sound kind is a set of parameters on a reusable procedural base model, so a new object is voiced by placing it in the tree and choosing parameters, not by searching for a recording. New kinds are written by a model, run in a sandbox, and scored by an ensemble of automatic audio judges against real recordings that the writer never sees. The demos on this page use an earlier snapshot of this library.</p>
+
+  <figure class="fig" id="taxonomy">
+    <div class="tax-head" aria-hidden="true"><span>Medium</span><span>Excitation mechanism</span><span>Resonator</span><span>Example kinds</span></div>
+    <ul class="tax">
+     <li class="tax-medium">
+      <div class="tax-m"><span class="tax-m-name">Solid vibration</span><span class="tax-m-count">6 mechanisms &middot; 11 cells</span></div>
+      <ul class="tax-mechs">
+       <li class="tax-mech"><span class="tax-x">Impact</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">solid body modes</span><span class="tax-k">coin drop, bouncing ball, cups and saucers, tableware, footsteps, clock tick</span></li>
+         <li class="tax-cell"><span class="tax-r">thin shell, bell</span><span class="tax-k">bell</span></li>
+         <li class="tax-cell"><span class="tax-r">membrane</span></li>
+         <li class="tax-cell"><span class="tax-r">string</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Friction</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">stick-slip, scrape</span><span class="tax-k">radiator creak</span></li>
+         <li class="tax-cell"><span class="tax-r">toothed scraper</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Rolling</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">roller and surface</span><span class="tax-k">car tyres, rolling can</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Fracture &amp; crumple</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">fragment modes</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Machine-forced</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">casing modes</span><span class="tax-k">transformer hum, drinks cooler, fridge compressor, washing machine, espresso machine, car engine, delivery robot, serving robot</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Flow-driven flutter</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">sheet</span><span class="tax-k">flapping awning</span></li>
+         <li class="tax-cell"><span class="tax-r">population of leaves</span><span class="tax-k">leaves in the wind</span></li>
+        </ul>
+       </li>
+      </ul>
+     </li>
+     <li class="tax-medium">
+      <div class="tax-m"><span class="tax-m-name">Gas flow</span><span class="tax-m-count">5 mechanisms &middot; 7 cells</span></div>
+      <ul class="tax-mechs">
+       <li class="tax-mech"><span class="tax-x">Valve-chopped flow</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">soft valve and vocal tract</span><span class="tax-k">blackbird, pigeon, sparrows</span></li>
+         <li class="tax-cell"><span class="tax-r">driven valve and pipe</span><span class="tax-k">car exhaust, scooter</span></li>
+         <li class="tax-cell"><span class="tax-r">chopper, reed or lips with horn</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Edge &amp; cavity tones</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">cavity or tube</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Free turbulence</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">none, or an opening</span><span class="tax-k">airliner</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Blades &amp; wings</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">none, or a housing</span><span class="tax-k">quadcopter, ceiling fan, robot vacuum, housefly</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Sudden release</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">none, or a cavity</span></li>
+        </ul>
+       </li>
+      </ul>
+     </li>
+     <li class="tax-medium">
+      <div class="tax-m"><span class="tax-m-name">Liquid</span><span class="tax-m-count">3 mechanisms &middot; 3 cells</span></div>
+      <ul class="tax-mechs">
+       <li class="tax-mech"><span class="tax-x">Entrained bubbles</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">bubble</span><span class="tax-k">fountain, drain, tap</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Jets, spray &amp; drops</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">struck surface</span><span class="tax-k">garden sprinkler</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Boiling &amp; vapour</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">vessel modes</span><span class="tax-k">kettle</span></li>
+        </ul>
+       </li>
+      </ul>
+     </li>
+     <li class="tax-medium">
+      <div class="tax-m"><span class="tax-m-name">Signal-driven</span><span class="tax-m-count">2 mechanisms &middot; 2 cells</span></div>
+      <ul class="tax-mechs">
+       <li class="tax-mech"><span class="tax-x">Synthesised tones</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">small speaker</span><span class="tax-k">phone ringtone</span></li>
+        </ul>
+       </li>
+       <li class="tax-mech"><span class="tax-x">Reproduced programme</span>
+        <ul class="tax-cells">
+         <li class="tax-cell"><span class="tax-r">speaker</span></li>
+        </ul>
+       </li>
+      </ul>
+     </li>
+    </ul>
+    <figcaption><b>Figure 2.</b> The sound library as a tree: medium, excitation mechanism, resonator cell, and example sound kinds. Each kind is a set of parameters on a reusable procedural base model.</figcaption>
+  </figure>
+</section>
+
+<section class="sec wrap" id="acoustics" aria-labelledby="h-acoustics">
+  <h2 id="h-acoustics" class="title2">Physics, not presets</h2>
+  <div class="split">
+    <ul class="phys">
+      <li>Direct sound and occlusion</li>
+      <li>Image-source reflections</li>
+      <li>Edge diffraction</li>
+      <li>Transmission through walls</li>
+      <li>Air absorption</li>
+      <li>Doppler and emission-time positions</li>
+      <li>Per-room late reverberation</li>
+    </ul>
+    <p class="prose">Surfaces carry absorption, scattering and transmission in 7 octave bands <span class="nb">(125&nbsp;Hz&ndash;8&nbsp;kHz)</span>. The model reads each surface&rsquo;s material from a fixed 37-term vocabulary and says what lies behind it, choosing from 85 wall, floor, ceiling, opening, lining, roof and ground constructions; physics then decides what that does to the sound. The geometric acoustics are checked against our own 3D finite-difference time-domain wave solver.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="outputs" aria-labelledby="h-outputs">
+  <h2 id="h-outputs" class="title2">More than a mix</h2>
+  <ul class="outs">
+    <li><h3>Binaural audio</h3><p>along the listener path.</p></li>
+    <li><h3>Ambisonics</h3><p>AmbiX, ACN/SN3D, up to 15th order.</p></li>
+    <li><h3>Dry signal of every source</h3><p>at a 1&nbsp;m reference, with a manifest.</p></li>
+    <li><h3>Per-frame labels for every source</h3><p>active, level, direction in the listener&rsquo;s head frame, distance, occlusion, room; also as a CSV in the style of sound event localisation and detection data sets.</p></li>
+    <li><h3>Room impulse responses</h3><p>between any source and listener positions.</p></li>
+    <li><h3>A decision record for every source</h3><p>and a log of every model call.</p></li>
+  </ul>
+  <p class="outs-line">The same run can yield the mix, its parts and its ground truth: paired, densely labelled data for audio-visual learning.</p>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2 class="label">Credits</h2>
+    <ul class="credits">
+      <li>Street and caf&eacute; scenes: &ldquo;Amazon Lumberyard Bistro&rdquo;, Open Research Content Archive (ORCA), Amazon Lumberyard, 2017, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC&nbsp;BY&nbsp;4.0</a>; converted to glTF, scaled, textures resized, rendered with our viewer. Courtyard and park scenes: built by our code.</li>
+      <li>Binaural rendering uses the MIT KEMAR HRTF measurements (Gardner &amp; Martin, 1994).</li>
+      <li>Speech is synthesised with Kokoro-82M (Apache-2.0).</li>
+      <li>This page loads nothing from other sites and sets no cookies.</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
